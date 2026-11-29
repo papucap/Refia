@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.env
+.env.local
+.env*.local
+.DS_Store
+# Android / Kotlin
+watch/wearos/**/build/
+watch/wearos/.gradle/
+watch/wearos/local.properties
