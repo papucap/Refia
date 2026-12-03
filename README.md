@@ -9,10 +9,10 @@
   </p>
 
   <p>
-    <a href="#key-features"><img src="[https://img.shields.io/badge/Platform-Wear%20OS%20%7C%20Web-06B6D4?style=for-the-badge&labelColor=0F172A](https://img.shields.io/badge/Platform-Wear%20OS%20%7C%20Web-06B6D4?style=for-the-badge&labelColor=0F172A)" alt="Platform" /></a>
-    <a href="#tech-stack"><img src="[https://img.shields.io/badge/Stack-Kotlin%20%7C%20Next.js%20%7C%20Supabase-06B6D4?style=for-the-badge&labelColor=0F172A](https://img.shields.io/badge/Stack-Kotlin%20%7C%20Next.js%20%7C%20Supabase-06B6D4?style=for-the-badge&labelColor=0F172A)" alt="Tech Stack" /></a>
-    <a href="#architecture--security"><img src="[https://img.shields.io/badge/Sync-Offline--First%20%26%20Idempotent-06B6D4?style=for-the-badge&labelColor=0F172A](https://img.shields.io/badge/Sync-Offline--First%20%26%20Idempotent-06B6D4?style=for-the-badge&labelColor=0F172A)" alt="Sync" /></a>
-    <a href="#author--license"><img src="[https://img.shields.io/badge/License-Proprietary-FFFFFF?style=for-the-badge&labelColor=0F172A](https://img.shields.io/badge/License-Proprietary-FFFFFF?style=for-the-badge&labelColor=0F172A)" alt="License" /></a>
+    <a href="#key-features"><img src="https://img.shields.io/badge/Platform-Wear%20OS%20%7C%20Web-06B6D4?style=for-the-badge&labelColor=0F172A" alt="Platform" /></a>
+    <a href="#tech-stack"><img src="https://img.shields.io/badge/Stack-Kotlin%20%7C%20Next.js%20%7C%20Supabase-06B6D4?style=for-the-badge&labelColor=0F172A" alt="Tech Stack" /></a>
+    <a href="#architecture--security"><img src="https://img.shields.io/badge/Sync-Offline--First%20%26%20Idempotent-06B6D4?style=for-the-badge&labelColor=0F172A" alt="Sync" /></a>
+    <a href="#license"><img src="https://img.shields.io/badge/License-Proprietary-FFFFFF?style=for-the-badge&labelColor=0F172A" alt="License" /></a>
   </p>
 
 </div>
@@ -112,7 +112,7 @@ Refia uses a high-contrast dark theme optimized for OLED smartwatch battery life
 
 ---
 
-## Author & License
+## License
 
-Created and maintained by **Patrik Papuča**.  
+ 
 All rights reserved. Unauthorized copying, redistribution, or resale of this software without explicit written consent from the author is prohibited.
