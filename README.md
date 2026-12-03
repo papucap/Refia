@@ -1,95 +1,135 @@
 <div align="center">
 
-  <img src="Docs/refia-logo.svg" alt="Refia Logo" width="130" height="130" />
+  <img src="Docs/refia-banner.svg" alt="Refia Banner" width="100%" />
 
-  <h1>Refia</h1>
+  <br /><br />
 
   <p>
-    <strong>Precision on Your Wrist. Two Taps on the Pitch. Full Analytics Off It.</strong>
+    <a href="#-architecture--data-flow"><img src="https://img.shields.io/badge/Architecture-Offline--First_Monorepo-06B6D4?style=for-the-badge&logo=diagramsdotnet&logoColor=white&labelColor=0F172A" alt="Architecture" /></a>
+    <a href="#-tech-stack"><img src="https://img.shields.io/badge/Watch-Kotlin_%7C_Wear_OS-06B6D4?style=for-the-badge&logo=wearos&logoColor=white&labelColor=0F172A" alt="Wear OS" /></a>
+    <a href="#-tech-stack"><img src="https://img.shields.io/badge/Web-Next.js_%7C_TypeScript-06B6D4?style=for-the-badge&logo=nextdotjs&logoColor=white&labelColor=0F172A" alt="Next.js" /></a>
+    <a href="#-tech-stack"><img src="https://img.shields.io/badge/Backend-Supabase_%7C_PostgreSQL-06B6D4?style=for-the-badge&logo=supabase&logoColor=white&labelColor=0F172A" alt="Supabase" /></a>
   </p>
 
   <p>
-    <a href="#key-features"><img src="https://img.shields.io/badge/Platform-Wear%20OS%20%7C%20Web-06B6D4?style=for-the-badge&labelColor=0F172A" alt="Platform" /></a>
-    <a href="#tech-stack"><img src="https://img.shields.io/badge/Stack-Kotlin%20%7C%20Next.js%20%7C%20Supabase-06B6D4?style=for-the-badge&labelColor=0F172A" alt="Tech Stack" /></a>
-    <a href="#architecture--security"><img src="https://img.shields.io/badge/Sync-Offline--First%20%26%20Idempotent-06B6D4?style=for-the-badge&labelColor=0F172A" alt="Sync" /></a>
-    <a href="#license"><img src="https://img.shields.io/badge/License-Proprietary-FFFFFF?style=for-the-badge&labelColor=0F172A" alt="License" /></a>
+    <a href="#-about-refia">Overview</a> •
+    <a href="#-core-capabilities">Features</a> •
+    <a href="#-architecture--data-flow">Architecture</a> •
+    <a href="#-quick-start">Quick Start</a> •
+    <a href="#-brand-identity">Brand Kit</a>
   </p>
 
 </div>
 
----
+<img src="Docs/divider.svg" width="100%" alt="" />
 
-## Overview
+## ⚡ About Refia
 
-**Refia** is an all-in-one smartwatch assistant and web analytics platform built for football (soccer) referees. It replaces traditional paper match cards and manual post-match note transcription with a fast, glove-friendly smartwatch interface paired with an automated cloud analytics dashboard.
+> **Ditch the paper match card. Officiate with precision.**
 
----
+**Refia** is an end-to-end smartwatch assistant and web analytics platform engineered for football (soccer) referees. Built for high-pressure match conditions, it pairs a glove-friendly **Wear OS** interface with an **offline-first batch sync engine** and an automated **Next.js** post-match dashboard.
 
-## Key Features
+<br />
 
-### Smartwatch App (On-Pitch)
-* **Smart Match Timer:** Monotonic high-precision clock (`SystemClock.elapsedRealtime()`) tracking halves, pauses, and automatic stoppage time with distinct haptic vibration patterns.
-* **2-Tap & Swipe Event Logging:** Swipe left for **Home** or right for **Away** to log goals, yellow/red cards, and substitutions in under 3 seconds — plus instant **Undo** support.
-* **Physical & Pitch Telemetry:** Continuous GPS movement tracking, heart-rate monitoring, sprint detection, and calorie estimation.
-* **Offline-First Queue:** Stores all match events locally on-device when off-grid and syncs automatically once connectivity is restored.
+<div align="center">
 
-### Web Analytics Portal
-* **Match Dashboard:** Complete timeline of officiated matches, scores, cards, and stoppage periods.
-* **Performance & GPS Insights:** Pitch movement heatmaps/tracks, total distance covered, heart-rate zones, and card distribution across match intervals (`0–15` to `76–90+`).
-* **One-Click Match Report Export:** Generates structured match summaries formatted for official football association systems (FAČR).
+| ⏱️ `< 3s` Event Logging | 📴 `100%` Offline Capable | 🔒 `RLS` Row-Level Security | 📄 `1-Click` FAČR Export |
+| :---: | :---: | :---: | :---: |
+| **Swipe & 2-tap** recording without looking at the wrist | Local queue with **idempotent UUID** sync on reconnect | Strict **PostgreSQL policies** isolating referee data | Instant structured match report summary |
 
----
+</div>
 
-## Tech Stack
+<img src="Docs/divider.svg" width="100%" alt="" />
 
-| Layer | Technologies |
-| :--- | :--- |
-| **Smartwatch App** | Kotlin, Jetpack Compose for Wear OS (Material 3), Coroutines & StateFlow |
-| **Web Portal** | Next.js (App Router), React, TypeScript, Tailwind CSS, Recharts, Leaflet / Mapbox |
-| **Backend & Database** | Supabase (PostgreSQL, PostgREST, PL/pgSQL RPC Functions, Supabase Auth) |
-| **Security & Sync** | JWT Authentication, Row Level Security (RLS), Client-Generated UUIDs for Idempotency |
+## 🎯 Core Capabilities
 
----
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>⌚ On-Pitch Smartwatch (Wear OS)</h3>
+      <ul>
+        <li><strong>Monotonic Match Timer:</strong> Hardware-backed clock (<code>SystemClock.elapsedRealtime()</code>) handling halves, pauses, and automatic stoppage time.</li>
+        <li><strong>Tactile Haptics:</strong> Distinct vibration signatures for kickoff, pause, 45'/90' regulation end, and final whistle.</li>
+        <li><strong>Gesture-First Controls:</strong> Swipe <code>← Home</code> or <code>Away →</code> to log goals, yellow/red cards, and substitutions in two taps — with instant <strong>Undo</strong>.</li>
+        <li><strong>Biometric & Pitch Telemetry:</strong> Continuous GPS track, optical heart-rate zones, sprint count, and calorie burn.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>📊 Web Analytics Portal (Next.js)</h3>
+      <ul>
+        <li><strong>Interactive Match Timeline:</strong> Visual breakdown of goals, bookings, substitutions, and added time per period.</li>
+        <li><strong>Spatial & Fitness Insights:</strong> GPS pitch movement heatmaps, total distance covered, and heart-rate distribution.</li>
+        <li><strong>Disciplinary Trends:</strong> Card distribution across 15-minute intervals (<code>0–15'</code> through <code>76–90+'</code>) and seasonal stats.</li>
+        <li><strong>Official Report Generator:</strong> One-click formatted match summary ready for transcription into football association systems.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
-## Repository Structure
+<img src="Docs/divider.svg" width="100%" alt="" />
+
+## 🏗️ Architecture & Data Flow
+
+Refia is structured as a unified **monorepo** backed by **Supabase (PostgreSQL + PostgREST + PL/pgSQL RPCs)**. Because stadium pitch connectivity is unreliable, the watch persists events locally and dispatches a single transactional payload (`sync_batch`) when online.
+
+```mermaid
+flowchart LR
+    subgraph Watch ["⌚ Wear OS App (Kotlin)"]
+        UI["2-Tap UI & Timer"] --> Queue["Local Offline Queue<br/>(Client UUIDs)"]
+    end
+
+    subgraph Cloud ["☁️ Supabase Backend"]
+        RPC["POST /rpc/sync_batch<br/>(Atomic & Idempotent)"] --> DB[("PostgreSQL + RLS<br/>9 Tables")]
+        DB --> Stats["Analytics RPCs<br/>(stats_overview / cards)"]
+    end
+
+    subgraph Web ["💻 Web Portal (Next.js)"]
+        Dash["Dashboard, GPS Map<br/>& FAČR Report Export"]
+    end
+
+    Queue -- "HTTPS + JWT" --> RPC
+    Stats -- "JSON" --> Dash
+
+    style Watch fill:#0F172A,stroke:#06B6D4,stroke-width:2px,color:#FFFFFF
+    style Cloud fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#FFFFFF
+    style Web fill:#0F172A,stroke:#06B6D4,stroke-width:2px,color:#FFFFFF
+```
+
+### Repository Layout
 
 ```text
 Refia/
-├── backend/          # PostgreSQL schemas, RLS policies, PL/pgSQL RPCs & API test scripts
-├── watch-wearos/     # Native Wear OS smartwatch application (Kotlin + Jetpack Compose)
-├── web/              # Next.js web analytics dashboard & report generator
-└── docs/             # Brand assets (SVG logo), UI/UX wireframes & OpenAPI specification
+├── 📂 backend/          # PostgreSQL DDL schemas, RLS policies, PL/pgSQL RPCs & bash test suite
+├── 📂 watch-wearos/     # Native Wear OS app (Kotlin, Jetpack Compose Material 3, StateFlow)
+├── 📂 web/              # Next.js App Router dashboard, Recharts analytics & report exporter
+└── 📂 docs/             # Vector brand assets (SVG), wireframes & OpenAPI 3.0 specification
 ```
 
----
+<img src="Docs/divider.svg" width="100%" alt="" />
 
-## Architecture & Security
+## 🛠️ Tech Stack
 
-* **Atomic & Idempotent Batch Sync (`sync_batch`):** The watch sends the entire match payload (events, periods, GPS track, and biometrics) in a single transactional RPC call. Client-generated UUIDs ensure duplicate retries on unstable stadium networks never create duplicate records.
-* **Strict Row Level Security (RLS):** Every table is protected by PostgreSQL RLS policies tied to `auth.uid()`. Referees can only read and modify their own matches, and subscription tiers (`free` / `premium`) are protected from unauthorized client-side elevation.
+| Layer | Technologies |
+| :--- | :--- |
+| **Smartwatch Client** | `Kotlin` • `Jetpack Compose for Wear OS` • `Coroutines & StateFlow` • `Android Health / Location APIs` |
+| **Web Frontend** | `Next.js (App Router)` • `React` • `TypeScript` • `Tailwind CSS` • `Recharts` • `Leaflet / Mapbox` |
+| **Backend & Database** | `Supabase` • `PostgreSQL` • `PL/pgSQL RPC Functions` • `PostgREST` • `Supabase Auth (JWT)` |
+| **Security & Reliability** | `Row Level Security (RLS)` • `Client-Generated UUIDs` • `Soft-Delete Undo Sync` • `OpenAPI Spec` |
 
----
+<img src="Docs/divider.svg" width="100%" alt="" />
 
-## Brand Palette
+## 🚀 Quick Start
 
-Refia uses a high-contrast dark theme optimized for OLED smartwatch battery life and outdoor daylight visibility:
+Click any component below to expand its setup instructions:
 
-| Role | Color | HEX | Preview |
-| :--- | :--- | :--- | :--- |
-| **Background (OLED Dark)** | Midnight Slate | `#0F172A` | ![#0F172A](https://placehold.co/24x24/0F172A/0F172A.png) |
-| **Primary Brand Accent** | Electric Cyan | `#06B6D4` | ![#06B6D4](https://placehold.co/24x24/06B6D4/06B6D4.png) |
-| **Primary Text** | Pure White | `#FFFFFF` | ![#FFFFFF](https://placehold.co/24x24/FFFFFF/FFFFFF.png) |
-| **Caution / Yellow Card** | Card Yellow | `#FACC15` | ![#FACC15](https://placehold.co/24x24/FACC15/FACC15.png) |
-| **Dismissal / Red Card** | Card Red | `#EF4444` | ![#EF4444](https://placehold.co/24x24/EF4444/EF4444.png) |
+<details>
+<summary><strong>1. Backend & Database Setup (Supabase)</strong></summary>
+<br />
 
----
-
-## Getting Started
-
-### 1. Backend Setup (Supabase)
-1. Create a new project in [Supabase](https://supabase.com).
-2. Execute `backend/schema.sql` and `backend/sync_and_api.sql` in the **SQL Editor**.
-3. Verify the endpoints using the automated test suite:
+1. Create a new project in [Supabase](https://supabase.com) and open the **SQL Editor**.
+2. Run `backend/schema.sql` to initialize tables, triggers, indexes, and RLS policies.
+3. Run `backend/sync_and_api.sql` to deploy the `sync_batch` and analytics RPC functions.
+4. Execute the automated verification suite:
    ```bash
    export SUPABASE_URL="https://<your-project>.supabase.co"
    export ANON_KEY="<your-anon-key>"
@@ -97,22 +137,54 @@ Refia uses a high-contrast dark theme optimized for OLED smartwatch battery life
    export REFIA_PASSWORD="<your-password>"
    bash backend/test-sync-api.sh
    ```
+</details>
 
-### 2. Smartwatch App (Wear OS)
+<details>
+<summary><strong>2. Smartwatch Application (Wear OS)</strong></summary>
+<br />
+
 1. Open `watch-wearos/` in **Android Studio**.
-2. Select a Wear OS 3.0+ (API 30+) emulator or physical device and click **Run**.
+2. Configure a **Wear OS 3.0+ (API 30+)** circular emulator or physical watch via ADB.
+3. Build and deploy the `app` configuration (`Shift + F10`).
+</details>
 
-### 3. Web Portal (Next.js)
-1. Navigate to `web/`, configure `.env.local` with `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-2. Install dependencies and start the dev server:
+<details>
+<summary><strong>3. Web Analytics Portal (Next.js)</strong></summary>
+<br />
+
+1. Navigate to `web/` and create `.env.local`:
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=https://<your-project>.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=<your-anon-key>
+   ```
+2. Install dependencies and launch the development server:
    ```bash
    npm install
    npm run dev
    ```
+</details>
 
----
+<img src="Docs/divider.svg" width="100%" alt="" />
 
-## License
+## 🎨 Brand Identity
 
- 
-All rights reserved. Unauthorized copying, redistribution, or resale of this software without explicit written consent from the author is prohibited.
+Designed around an **OLED-first high-contrast dark palette** to maximize smartwatch battery life over 90+ minutes and maintain visibility in direct sunlight:
+
+| Token | Name | HEX | Swatch | Usage |
+| :--- | :--- | :--- | :---: | :--- |
+| `bg-primary` | **Midnight Slate** | `#0F172A` | ![#0F172A](https://placehold.co/28x28/0F172A/0F172A.png) | OLED watch background & dark portal surface |
+| `brand-accent` | **Electric Cyan** | `#06B6D4` | ![#06B6D4](https://placehold.co/28x28/06B6D4/06B6D4.png) | Primary logo, active timer & interactive controls |
+| `text-primary` | **Pure White** | `#FFFFFF` | ![#FFFFFF](https://placehold.co/28x28/FFFFFF/FFFFFF.png) | High-legibility match clock & score typography |
+| `status-caution` | **Card Yellow** | `#FACC15` | ![#FACC15](https://placehold.co/28x28/FACC15/FACC15.png) | Yellow card logging & timeline markers |
+| `status-danger` | **Card Red** | `#EF4444` | ![#EF4444](https://placehold.co/28x28/EF4444/EF4444.png) | Red card dismissal & stoppage-time alerts |
+
+<img src="Docs/divider.svg" width="100%" alt="" />
+
+<div align="center">
+  <p>
+    Engineered by <strong>Patrik Papuča</strong>
+  </p>
+  <p>
+    <sub>© 2026 Refia. All rights reserved. Proprietary software — unauthorized copying, modification, or redistribution is prohibited.</sub>
+  </p>
+</div>
