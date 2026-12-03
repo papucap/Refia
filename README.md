@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="docs/refia-logo.svg" alt="Refia Logo" width="130" height="130" />
+  <img src="Docs/refia-logo.svg" alt="Refia Logo" width="130" height="130" />
 
   <h1>Refia</h1>
 
